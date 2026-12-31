@@ -613,7 +613,6 @@ var ci;
 var row;
 var col;
 var tile;
-de;
 
 // Other vars
 var single_cell_description = 'Produces %power power and %heat heat per tick. Lasts for %ticks ticks.';
