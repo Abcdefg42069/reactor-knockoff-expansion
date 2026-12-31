@@ -1462,12 +1462,12 @@ game.epart_onclick = function(upgrade) {
 	}
 };
 
-des = window.upgrades(game);
+var upgrades = window.upgrades(game);
 window.upgrades = null;
 
 // More stuff I guess
 
-de_locations = {
+var upgrade_locations = {
 	cell_tick_upgrades: $('#cell_tick_upgrades'),
 	cell_power_upgrades: $('#cell_power_upgrades'),
 	cell_perpetual_upgrades: $('#cell_perpetual_upgrades'),
