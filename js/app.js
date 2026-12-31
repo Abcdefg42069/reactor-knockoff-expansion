@@ -613,7 +613,7 @@ var ci;
 var row;
 var col;
 var tile;
-var upgrade;
+de;
 
 // Other vars
 var single_cell_description = 'Produces %power power and %heat heat per tick. Lasts for %ticks ticks.';
@@ -1087,7 +1087,7 @@ Upgrade.prototype.updateTooltip = function(tile) {
 	}
 };
 
-var upgrade_tooltip_show = function(e) {
+de_tooltip_show = function(e) {
 	tooltip_show(this.upgrade, undefined, null)
 }
 
@@ -1462,12 +1462,12 @@ game.epart_onclick = function(upgrade) {
 	}
 };
 
-var upgrades = window.upgrades(game);
+des = window.upgrades(game);
 window.upgrades = null;
 
 // More stuff I guess
 
-var upgrade_locations = {
+de_locations = {
 	cell_tick_upgrades: $('#cell_tick_upgrades'),
 	cell_power_upgrades: $('#cell_power_upgrades'),
 	cell_perpetual_upgrades: $('#cell_perpetual_upgrades'),
@@ -1518,6 +1518,9 @@ var upgrade_func = function(upgrade) {
 	) {
 		game.current_exotic_particles -= upgrade.ecost;
 		ui.say('var', 'current_exotic_particles', game.current_exotic_particles);
+	} else if ( upgrade.hcost && window.hazardous_particles >= upgrade.hcost ) {
+    	window.hazardous_particles -= upgrade.hcost;
+    	update_hazardous_particles_display();
 	} else if ( upgrade.cost && game.current_money >= upgrade.cost ) {
 		game.current_money -= upgrade.cost;
 		ui.say('var', 'current_money', game.current_money);
@@ -1574,6 +1577,11 @@ window.check_upgrades_affordability = function( ) {
 					upgrade.ecost
 					&& (!upgrade.erequires || game.upgrade_objects[upgrade.erequires].level)
 					&& (game.current_exotic_particles > upgrade.ecost)
+				||
+				(
+    				upgrade.hcost
+    				&& window.hazardous_particles >= upgrade.hcost
+				)
 				)
 			)
 		) {
