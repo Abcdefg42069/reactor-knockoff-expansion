@@ -574,16 +574,20 @@ window.reboot = function(refund) {
 
 	if ( refund === true ) {
 		for ( upgrade of game.upgrade_objects_array ) {
-			upgrade.setLevel(0);
+    		if ( !upgrade.hcost ) {
+        		upgrade.setLevel(0);
+    		} else {
+        		upgrade.setLevel(upgrade.level);
+    		}
 		}
 
 		game.current_exotic_particles = total_exotic_particles;
 	} else {
 		for ( upgrade of game.upgrade_objects_array ) {
-			if ( !upgrade.ecost ) {
-				upgrade.setLevel(0);
+			if ( !upgrade.ecost && !upgrade.hcost ) {
+    			upgrade.setLevel(0);
 			} else {
-				upgrade.setLevel(upgrade.level);
+    			upgrade.setLevel(upgrade.level);
 			}
 		}
 
