@@ -1568,36 +1568,36 @@ if ( game.debug ) {
 	});
 }
 
-window.check_upgrades_affordability = function( ) {
-	for ( var upgrade of game.upgrade_objects_array ) {
+window.check_upgrades_affordability = function() {
+    for (var upgrade of game.upgrade_objects_array) {
 
-		if (
-			upgrade.level < upgrade.upgrade.levels
-			&& (
-				(
-					upgrade.cost
-					&& game.current_money >= upgrade.cost
-				)
-				||
-				(
-					upgrade.ecost
-					&& (!upgrade.erequires || game.upgrade_objects[upgrade.erequires].level)
-					&& (game.current_exotic_particles > upgrade.ecost)
-				||
-				(
-    				upgrade.hcost
-    				&& window.hazardous_particles >= upgrade.hcost
-				)
-				)
-			)
-		) {
-			if ( upgrade.affordable === false ) {
-				upgrade.setAffordable(true);
-			}
-		} else if ( upgrade.affordable === true ) {
-			upgrade.setAffordable(false);
-		}
-	}
+        if (
+            upgrade.level < upgrade.upgrade.levels
+            && (
+                (
+                    upgrade.cost
+                    && game.current_money >= upgrade.cost
+                )
+                ||
+                (
+                    upgrade.ecost
+                    && (!upgrade.erequires || game.upgrade_objects[upgrade.erequires].level)
+                    && (game.current_exotic_particles > upgrade.ecost)
+                )
+                ||
+                (
+                    upgrade.hcost
+                    && window.hazardous_particles >= upgrade.hcost
+                )
+            )
+        ) {
+            if (upgrade.affordable === false) {
+                upgrade.setAffordable(true);
+            }
+        } else if (upgrade.affordable === true) {
+            upgrade.setAffordable(false);
+        }
+    }
 };
 
 // Select part
