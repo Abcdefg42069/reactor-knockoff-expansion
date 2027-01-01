@@ -1080,8 +1080,10 @@ window.Upgrade.prototype.showTooltip = function() {
 Upgrade.prototype.updateTooltip = function(tile) {
 	$tooltip_description.textContent = this.upgrade.description;
 
-	if ( this.ecost ) {
-		$tooltip_cost.textContent = this.display_cost + ' EP';
+	if ( this.hcost ) {
+        $tooltip_cost.textContent = this.display_cost + ' HP';
+    } else if ( this.ecost ) {
+        $tooltip_cost.textContent = this.display_cost + ' EP';
 	} else {
 		$tooltip_cost.textContent = this.display_cost;
 	}
